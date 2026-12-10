@@ -30,6 +30,19 @@ test('every catalog build has valid scripts, matching hash and existing local as
  }
  for(const g of catalog)assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(publicDir,g.slug,'play.html'))).digest('hex'),g.sha256,g.slug);
 });
+test('every Game Boy Color cartridge ships its emulator, ROM and licences',()=>{
+ const catalog=JSON.parse(fs.readFileSync(path.join(root,'projects/catalog.json'),'utf8')).filter(g=>g.cartridge);
+ assert.equal(catalog.length,3);
+ for(const g of catalog){
+  const dir=path.join(root,'public',g.slug),config=JSON.parse(fs.readFileSync(path.join(dir,'gbstudio.json'),'utf8'));
+  assert.equal(config.rom,`rom/${g.slug}.gbc`,g.slug);
+  const rom=fs.readFileSync(path.join(dir,config.rom));
+  assert.equal(crypto.createHash('sha256').update(rom).digest('hex'),g.rom,`${g.slug} ROM hash`);
+  assert.equal(rom[0x143],0xc0,`${g.slug} is a Color Only cartridge`);
+  assert.equal(fs.readFileSync(path.join(dir,'js/binjgb.wasm')).subarray(0,4).toString('latin1'),'\0asm',g.slug);
+  for(const name of ['js/binjgb.js','js/script.js','js/debugger.js','css/style.css','BINJGB-LICENSE.txt','GB-STUDIO-LICENSE.txt','GBVM-LICENSE.txt'])assert.ok(fs.statSync(path.join(dir,name)).size>0,`${g.slug}: ${name}`);
+ }
+});
 test('Boostball maintains finite physics and bounded boost during extended AI play',()=>{
  const {Game,CONFIG}=core('boostball-16');const g=new Game({mode:'demo',seed:123});
  for(let i=0;i<Math.ceil(300/CONFIG.STEP);i++){g.step(CONFIG.STEP);g.drainEvents();}

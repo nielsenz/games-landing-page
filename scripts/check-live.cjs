@@ -30,6 +30,7 @@ async function check(relative) {
   await check(`/${game.slug}/index.html`);
   const html=await check(`/${game.slug}/play.html`);
   for(const [,asset] of html.matchAll(/(?:src|href)="((?:\.\/assets\/|vendor\/)[^"?#]+)"/g))await check(`/${game.slug}/${asset.replace(/^\.\//,'')}`);
+  if(game.cartridge)for(const asset of ['gbstudio.json','css/style.css','js/binjgb.js','js/binjgb.wasm','js/script.js','js/debugger.js',`rom/${game.slug}.gbc`])await check(`/${game.slug}/${asset}`);
   console.log(`${game.name}: wrapper, game and referenced build assets match`);
  }
 })().catch(error=>{console.error(error.message);process.exitCode=1;});

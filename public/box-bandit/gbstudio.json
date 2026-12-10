@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "rom": "rom/box-bandit.gbc",
+  "project": {
+    "name": "BOX BANDIT",
+    "author": "Zach Nielsen"
+  },
+  "colorCorrection": "default",
+  "customControls": {
+    "up": [
+      "ArrowUp",
+      "w"
+    ],
+    "down": [
+      "ArrowDown",
+      "s"
+    ],
+    "left": [
+      "ArrowLeft",
+      "a"
+    ],
+    "right": [
+      "ArrowRight",
+      "d"
+    ],
+    "a": [
+      "z"
+    ],
+    "b": [
+      "x"
+    ],
+    "start": [
+      "Enter"
+    ],
+    "select": [
+      "Shift"
+    ]
+  }
+}

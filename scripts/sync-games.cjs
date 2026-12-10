@@ -9,6 +9,18 @@ if (fromSiblings) copies.push(
  ['pinecone-pass', '../pinecone-pass/pinecone-pass-prototype/pinecone-pass-prototype.html'],
  ['blackwater', '../pirates-redo/dist/index.html']
 );
+// Game Boy Color cartridges built in ../gbc. Each GB Studio web export (emulator page, script, WASM, ROM) is copied whole.
+const cartridges = ['pool-patrol', 'box-bandit', 'quick-question'];
+if (fromSiblings) for (const slug of cartridges) {
+ const web=path.resolve(root,'../gbc',slug,'build/web'),out=path.join(root,'public',slug);
+ fs.accessSync(path.join(web,'rom',slug+'.gbc'));
+ for(const dir of ['css','js','rom'])fs.rmSync(path.join(out,dir),{recursive:true,force:true});
+ fs.mkdirSync(out,{recursive:true});
+ for(const dir of ['css','js','rom'])fs.cpSync(path.join(web,dir),path.join(out,dir),{recursive:true});
+ fs.copyFileSync(path.join(web,'gbstudio.json'),path.join(out,'gbstudio.json'));
+ fs.copyFileSync(path.join(web,'index.html'),path.join(out,'play.html'));
+ for(const name of ['BINJGB-LICENSE.txt','GB-STUDIO-LICENSE.txt','GBVM-LICENSE.txt'])fs.copyFileSync(path.resolve(root,'../gbc',slug,'docs',name),path.join(out,name));
+}
 for (const [,source] of copies) fs.accessSync(path.resolve(root, source));
 if (fromSiblings) fs.accessSync(path.resolve(root, '../pirates-redo/dist/assets'));
 for (const [slug,source] of copies) {
@@ -22,6 +34,7 @@ const catalog=JSON.parse(fs.readFileSync(file,'utf8'));
 for(const game of catalog) {
  const source=copies.find(([slug])=>slug===game.slug);
  if(source)game.source=source[1];
+ if(game.cartridge)game.rom=crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'public',game.slug,'rom',game.slug+'.gbc'))).digest('hex');
  game.sha256=crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'public',game.slug,'play.html'))).digest('hex');
 }
 fs.writeFileSync(file,JSON.stringify(catalog,null,2)+'\n');
