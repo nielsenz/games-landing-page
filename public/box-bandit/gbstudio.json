@@ -3,7 +3,7 @@
   "rom": "rom/box-bandit.gbc",
   "project": {
     "name": "BOX BANDIT",
-    "author": "Zach Nielsen"
+    "author": ""
   },
   "colorCorrection": "default",
   "customControls": {

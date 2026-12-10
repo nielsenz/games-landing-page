@@ -3,7 +3,7 @@
   "rom": "rom/pool-patrol.gbc",
   "project": {
     "name": "POOL PATROL",
-    "author": "Zach Nielsen"
+    "author": ""
   },
   "colorCorrection": "default",
   "customControls": {

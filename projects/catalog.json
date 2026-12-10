@@ -95,10 +95,10 @@
     "genre": "Pool cleaning",
     "status": "playable",
     "source": "../gbc/pool-patrol/build/web",
-    "sha256": "d030ebae1f4a0d25baeb361ae705de98aecb4d0c477bbb4260ce78ed3c1bbac9",
+    "sha256": "5744347ec1ff4dc217768c937239320b1cc68f15888953be0578c1a30542e3f4",
     "route": "/pool-patrol/",
     "cartridge": true,
-    "rom": "05231ba7e758fa5ee955adaae46fc8f393e942b172f1201f082502e7148867a6"
+    "rom": "5e20b67d479e2bdb24587b945569894d3c98e22d45850b0dfc73950c902f7c83"
   },
   {
     "slug": "box-bandit",
@@ -106,10 +106,10 @@
     "genre": "Cat stealth",
     "status": "playable",
     "source": "../gbc/box-bandit/build/web",
-    "sha256": "5890637a1386428c32cf0e0301590a869255b189a320b1bba0dab179b2639c8b",
+    "sha256": "532c0e74783713985e43888b9acf2fcd0dc209aba9cc4c0188236f16dac19301",
     "route": "/box-bandit/",
     "cartridge": true,
-    "rom": "ab27fe72fc3a4a0ab2be97245a983d9fe2d8fe5c2e547d5eb47994274e784250"
+    "rom": "2b2f8f044c1ccd348dcb5e9c3e0a99dd5fed6aa626576fbae75d2602c4798b70"
   },
   {
     "slug": "quick-question",
