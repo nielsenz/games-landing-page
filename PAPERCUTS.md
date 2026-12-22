@@ -195,3 +195,11 @@ Headless tour of all games: a stray 404 showed up only on the first page load in
 2026-10-07T23:02:39.831Z - claude-opus-5-5 - znielsen
 
 Verifying touch-only CSS with Playwright 1.57 phone emulation: page.screenshot(full_page=True) silently drops the pointer:coarse emulation for the rest of the page (matchMedia flips true→false), so touch fixes looked broken. Measure/screenshot before any full_page shot, or use viewport shots.
+
+2026-10-08T04:37:22.115Z - claude-opus-5-5 - znielsen
+
+Launching codex exec for autonomous builds: '--full-auto' no longer exists in this Codex version (error: unexpected argument); use '-s workspace-write' plus '-c sandbox_workspace_write.network_access=true' instead.
+
+2026-10-08T05:50:31.430Z - claude-opus-5-5 - znielsen
+
+Backgrounded 'codex exec "<prompt>"' from Claude Code hung silently for 45 min printing only 'Reading additional input from stdin...' because stdin was an open pipe; always append '< /dev/null' when running codex exec non-interactively.
